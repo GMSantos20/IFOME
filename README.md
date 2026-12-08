@@ -1,50 +1,43 @@
-# IFOME - Ambiente de Desenvolvimento Mobile (Sem Banco de Dados)
+# iFome - Projeto Mobile (React Native JS + Context API + Node/Express)
 
-Projeto base estilo iFood configurado para rodar **no navegador** (via Expo Web), utilizando **React Native com JavaScript**, **React Navigation**, **Node.js** e **nodemon**, com dados armazenados **em memória (arrays)**.
+Aplicação estilo iFood rodando no **navegador via Expo Web**, utilizando **React Native (JavaScript)**, **React Navigation**, **Context API**, **requisições HTTP (Callback, Promise e Async/Await)** e **Backend em Node.js + Express + nodemon** com armazenamento **em memória (arrays)**.
 
 ## Estrutura do Projeto
 
-- `backend/` — API REST em Node.js + Express + CORS + nodemon com dados em arrays (`backend/src/data/memoryStore.js`).
-- `mobile/` — App React Native (JavaScript) com Expo Web, React Navigation (Stack + Bottom Tabs) e gerenciamento de estado assíncrono via **Context API** (`mobile/src/context/`).
+- `backend/` — API REST com Node.js, Express e nodemon:
+  - `src/data/dados.js`: arrays `restaurants` e `dishes` em memória.
+  - `src/routes/restaurantes.js`: CRUD completo de restaurantes e avaliações (`GET`, `POST`, `PUT`, `DELETE`, `POST /:id/avaliacoes`).
+  - `src/routes/pratos.js`: CRUD completo de pratos e avaliações (`GET`, `POST`, `PUT`, `DELETE`, `POST /:id/avaliacoes`).
+- `mobile/` — App React Native (JavaScript) no navegador:
+  - `src/services/api.js`: exemplos de HTTP com **Callback**, **Promise (`.then`)** e **Async/Await**.
+  - `src/context/IfomeContext.js`: Context API com os estados globais e funções assíncronas (`async/await`).
+  - `src/navigation/AppNavigator.js`: Stack Navigator ligando as 8 telas do projeto.
+  - `src/screens/`:
+    1. `CatalogoRestaurantesScreen.js` (Catálogo, busca e filtro por categoria)
+    2. `CadastrarRestauranteScreen.js`
+    3. `EditarRestauranteScreen.js`
+    4. `DetalhesRestauranteScreen.js` (Detalhes, cardápio e avaliações)
+    5. `CadastrarPratoScreen.js`
+    6. `EditarPratoScreen.js`
+    7. `DetalhesPratoScreen.js`
+    8. `AvaliarScreen.js` (Avaliar restaurante ou prato)
 
-## Observação sobre PowerShell no Windows
+## Como rodar
 
-Neste computador, a política de execução do PowerShell (`AllSigned`) bloqueia scripts `.ps1` não assinados como `npm.ps1` e `npx.ps1`. Por isso, use uma das opções abaixo:
+Abra **dois terminais** (no **Git Bash**, `npm` funciona normalmente) dentro da pasta `IFOME`:
 
-1. Usar **`npm.cmd`** e **`npx.cmd`** no PowerShell (ex: `npm.cmd run dev`), **ou**
-2. Abrir o terminal como **Prompt de Comando (CMD)** e rodar normalmente `npm run dev` / `npm run web`, **ou**
-3. (Opcional) Liberar scripts locais no seu usuário PowerShell rodando uma única vez:
-   ```powershell
-   Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-   ```
-
-## Como rodar o projeto
-
-Abra **dois terminais** dentro da pasta `IFOME`:
-
-### Terminal 1 — Backend (Node.js + nodemon)
-```cmd
+### Terminal 1 — Backend (Node + Express + nodemon)
+```bash
 cd backend
-npm.cmd run dev
+npm run dev
 ```
-A API ficará disponível em `http://localhost:3000`.
+API rodando em `http://localhost:3000`.
 
-Rotas disponíveis inicialmente:
-- `GET /health`
-- `GET /restaurants` (aceita `?category=Lanches`)
-- `GET /restaurants/:id`
-- `GET /restaurants/:id/menu`
-- `POST /restaurants`
-- `GET /orders`
-- `POST /orders`
-- `PATCH /orders/:id/status`
-- `DELETE /orders/:id`
-
-### Terminal 2 — App React Native no Navegador (Expo Web)
-```cmd
+### Terminal 2 — Frontend (Expo no Navegador)
+```bash
 cd mobile
-npm.cmd run web
+npm run web
 ```
-O Expo abrirá o app no navegador (geralmente em `http://localhost:8081`).
+O app abrirá no navegador em `http://localhost:8081`.
 
-> **Dica:** Os dados do backend ficam em arrays na memória em `backend/src/data/memoryStore.js`. Ao salvar qualquer arquivo em `backend/src/`, o `nodemon` reinicia o servidor automaticamente (o que limpa pedidos criados em memória durante os testes).
+*(Se usar o PowerShell do Windows em vez do Git Bash, troque `npm` por `npm.cmd`.)*

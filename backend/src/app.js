@@ -1,26 +1,18 @@
 const express = require('express');
 const cors = require('cors');
-const restaurantsRoutes = require('./routes/restaurants.routes');
-const ordersRoutes = require('./routes/orders.routes');
+const restaurantesRoutes = require('./routes/restaurantes');
+const pratosRoutes = require('./routes/pratos');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-app.get('/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    service: 'ifome-backend',
-    storage: 'in-memory-arrays',
-  });
+app.get('/', (req, res) => {
+  res.json({message: 'rodando'});
 });
 
-app.use('/restaurants', restaurantsRoutes);
-app.use('/orders', ordersRoutes);
-
-app.use((_req, res) => {
-  res.status(404).json({ error: 'Rota não encontrada.' });
-});
+app.use('/restaurantes', restaurantesRoutes);
+app.use('/pratos', pratosRoutes);
 
 module.exports = app;

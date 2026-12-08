@@ -1,64 +1,40 @@
-import { Platform } from 'react-native';
+// Endereço do backend Node + Express
+export const API_URL = 'http://localhost:3000';
 
-// No navegador usamos localhost. Se testar no celular com Expo Go depois,
-// troque "localhost" pelo IP local do seu PC (ex: http://192.168.0.10:3000).
-const DEFAULT_HOST = Platform.OS === 'android' ? '10.0.2.2' : 'localhost';
-export const API_BASE_URL = `http://${DEFAULT_HOST}:3000`;
+// 1) Exemplo de requisição HTTP usando CALLBACK
+export function buscarComCallback(caminho, callback) {
+  fetch(API_URL + caminho)
+    .then((resposta) => resposta.json())
+    .then((dados) => {
+      callback(dados);
+    });
+}
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+// 2) Exemplo de requisição HTTP usando PROMISE (.then)
+export function verificarServidorPromise() {
+  return fetch(API_URL + '/').then((resposta) => resposta.json());
+}
+
+// 3) Funções usando ASYNC / AWAIT (padrão principal usado no Context API)
+export async function buscarDados(caminho) {
+  const resposta = await fetch(API_URL + caminho);
+  const dados = await resposta.json();
+  return dados;
+}
+
+export async function enviarDados(caminho, metodo, corpo) {
+  const opcoes = {
+    method: metodo,
     headers: {
       'Content-Type': 'application/json',
-      ...(options.headers || {}),
     },
-    ...options,
-  });
+  };
 
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.error || `Erro HTTP ${response.status}`);
+  if (corpo) {
+    opcoes.body = JSON.stringify(corpo);
   }
 
-  return data;
-}
-
-export async function getHealth() {
-  return request('/health');
-}
-
-export async function getRestaurants(category) {
-  const query =
-    category && category !== 'Todos'
-      ? `?category=${encodeURIComponent(category)}`
-      : '';
-  return request(`/restaurants${query}`);
-}
-
-export async function getRestaurantById(id) {
-  return request(`/restaurants/${id}`);
-}
-
-export async function getOrders() {
-  return request('/orders');
-}
-
-export async function createOrder(payload) {
-  return request('/orders', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-  });
-}
-
-export async function updateOrderStatus(id, status) {
-  return request(`/orders/${id}/status`, {
-    method: 'PATCH',
-    body: JSON.stringify({ status }),
-  });
-}
-
-export async function deleteOrder(id) {
-  return request(`/orders/${id}`, {
-    method: 'DELETE',
-  });
+  const resposta = await fetch(API_URL + caminho, opcoes);
+  const dados = await resposta.json();
+  return dados;
 }

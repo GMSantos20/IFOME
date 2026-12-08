@@ -1,16 +1,16 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { AppProviders } from './src/context/AppProviders';
+import { IfomeProvider } from './src/context/IfomeContext';
 import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
   return (
     <SafeAreaProvider>
-      <AppProviders>
+      <IfomeProvider>
         <AppNavigator />
         <StatusBar style="light" />
-      </AppProviders>
+      </IfomeProvider>
     </SafeAreaProvider>
   );
 }
